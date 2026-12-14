@@ -1,0 +1,22 @@
+{
+  "name": "review-cycle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "옵시디언 노트 제목만 보고 설명하는 복습 플러그인",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "builtin-modules": "^5.5.0",
+    "esbuild": "^0.24.2",
+    "lucide-static": "^1.91.0",
+    "obsidian": "^1.16.0",
+    "tslib": "^2.9.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

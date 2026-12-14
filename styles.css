@@ -1,0 +1,453 @@
+/* ===== 복습 플러그인 (rv-) =====
+   색은 옵시디언 테마 변수만 쓴다 → 라이트/다크/커스텀 테마를 따라간다. */
+
+/* ---------- 공통 버튼 ---------- */
+.rv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  line-height: 1;
+  white-space: nowrap;
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+.rv-btn-small {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.rv-btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+.rv-btn-ghost:hover {
+  background: var(--background-modifier-hover);
+}
+.rv-btn-icon {
+  display: inline-flex;
+}
+.rv-btn-icon svg,
+.rv-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.rv-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.rv-icon-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.rv-danger {
+  color: var(--text-error);
+}
+.rv-muted {
+  color: var(--text-muted);
+}
+.rv-hint {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.rv-error {
+  color: var(--text-error);
+  font-size: 13px;
+  min-height: 0;
+}
+.rv-error:empty {
+  display: none;
+}
+.rv-tag {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: var(--radius-s);
+  flex: none;
+}
+.rv-tag-warn {
+  color: var(--text-warning);
+  background: rgba(var(--color-yellow-rgb), 0.15);
+}
+
+/* ---------- 목록 ---------- */
+.rv-list {
+  padding: 12px 14px 80px;
+  font-size: 13px;
+}
+.rv-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.rv-list-title {
+  font-size: 16px;
+  font-weight: var(--font-semibold);
+}
+.rv-list-head-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+/* 통과 기준 */
+.rv-rules {
+  border: 1px solid var(--background-modifier-border-hover);
+  border-radius: var(--radius-m);
+  padding: 8px 12px 10px;
+  margin-bottom: 6px;
+}
+.rv-rules-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.rv-rules-title {
+  font-weight: var(--font-semibold);
+}
+.rv-rules-list {
+  margin: 0;
+  padding-left: 1.4em;
+  color: var(--text-muted);
+}
+.rv-rule {
+  position: relative;
+  line-height: 1.7;
+}
+.rv-rule-tools {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: none;
+  background: var(--background-primary);
+  border-radius: var(--radius-s);
+}
+.rv-rule:hover .rv-rule-tools,
+.rv-rule:focus-within .rv-rule-tools {
+  display: inline-flex;
+}
+.rv-rule-tools .rv-icon-btn {
+  width: 22px;
+  height: 22px;
+}
+.rv-rule-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.rv-rule-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 섹션(폴더) */
+.rv-section {
+  margin-top: 10px;
+}
+.rv-section-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+  color: var(--text-muted);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  border-radius: var(--radius-s);
+  user-select: none;
+}
+.rv-section-head:hover {
+  background: var(--background-modifier-hover);
+}
+.rv-section-chevron {
+  display: inline-flex;
+  transition: transform 120ms ease;
+}
+.rv-section-chevron svg {
+  width: 14px;
+  height: 14px;
+}
+.rv-section.is-collapsed .rv-section-chevron {
+  transform: rotate(-90deg);
+}
+.rv-section.is-collapsed .rv-section-body {
+  display: none;
+}
+.rv-section-count {
+  margin-left: 2px;
+  font-weight: normal;
+  color: var(--text-faint);
+}
+.rv-section-empty {
+  padding: 4px 0 4px 20px;
+  font-size: 12px;
+}
+
+/* 노드 한 줄 */
+.rv-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.rv-row-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.rv-row-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rv-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.rv-timing {
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-size: 12px;
+}
+.rv-timing.is-today {
+  color: var(--text-accent);
+}
+.rv-timing.is-waiting {
+  color: var(--text-faint);
+}
+
+/* 재시험 팝업: 누른 노드 바로 아래, 가로 한 줄 */
+.rv-pop {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: var(--layer-popover);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border-hover);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+}
+.rv-pop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 28px;
+  margin: 0;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  cursor: pointer;
+}
+.rv-pop-btn:hover {
+  background: var(--background-modifier-hover);
+}
+.rv-pop-x {
+  padding: 0 6px;
+  color: var(--text-muted);
+}
+.rv-pop-x svg {
+  width: 14px;
+  height: 14px;
+}
+
+.rv-empty {
+  margin-top: 24px;
+  text-align: center;
+  line-height: 1.7;
+}
+.rv-empty-title {
+  font-weight: var(--font-semibold);
+  margin-bottom: 4px;
+}
+
+/* ---------- 시험 화면 ---------- */
+.rv-exam-wrap {
+  padding: 0;
+}
+.rv-exam {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 28px 60px;
+  font-size: var(--font-text-size);
+}
+.rv-exam-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: var(--font-ui-small);
+}
+.rv-exam-title {
+  font-size: 1.6em;
+  font-weight: var(--font-semibold);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.rv-exam-rules {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  margin-bottom: 14px;
+}
+.rv-exam-rules-label {
+  font-weight: var(--font-semibold);
+}
+.rv-exam-rules ol {
+  margin: 2px 0 0;
+  padding-left: 1.4em;
+  line-height: 1.7;
+}
+
+.rv-answer,
+.rv-answer-view {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 240px;
+  padding: 16px 18px;
+  font-size: var(--font-text-size);
+  line-height: 1.8;
+  border-radius: var(--radius-m);
+}
+.rv-answer {
+  resize: vertical;
+  overflow: hidden;
+  font-family: var(--font-text);
+}
+/* 판정 화면: 적은 글이 잘리지 않고 전부 보이게 */
+.rv-answer-view {
+  height: auto;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--background-modifier-border-hover);
+  background: var(--background-primary);
+  user-select: text;
+}
+.rv-exam-question {
+  margin: 16px 0 10px;
+  color: var(--text-muted);
+}
+.rv-exam-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.rv-exam-foot-left,
+.rv-exam-foot-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rv-verdict-fail {
+  color: var(--text-error);
+}
+.rv-verdict-pass {
+  color: var(--text-success);
+}
+.rv-result {
+  margin: 12px 0 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border-hover);
+  line-height: 1.7;
+}
+.rv-result.is-next,
+.rv-result.is-graduate {
+  color: var(--text-success);
+}
+.rv-result.is-retry {
+  color: var(--text-normal);
+}
+.rv-result.is-verify {
+  color: var(--text-error);
+}
+.rv-blocked {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+}
+
+/* ---------- 기록 보기 / 확인 창 ---------- */
+.rv-history-modal {
+  width: min(760px, 92vw);
+}
+.rv-history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.rv-history-cycle {
+  margin: 16px 0 6px;
+  font-weight: var(--font-semibold);
+  color: var(--text-muted);
+}
+.rv-history-card {
+  margin-bottom: 12px;
+}
+.rv-history-head {
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+.rv-history-head.is-pass {
+  color: var(--text-success);
+}
+.rv-history-head.is-fail {
+  color: var(--text-error);
+}
+.rv-history-answer {
+  min-height: 0;
+}
+.rv-history-empty {
+  padding: 12px 0;
+}
+.rv-confirm-text {
+  line-height: 1.7;
+}
+.rv-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.rv-setting-number {
+  width: 80px;
+}

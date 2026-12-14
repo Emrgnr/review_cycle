@@ -1,0 +1,9 @@
+{
+  "id": "review-cycle",
+  "name": "복습",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "노트 제목만 보고 설명하는 간격 복습. 3일·7일·2일 규칙과 검증 단계.",
+  "author": "me",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--background-primary:#fff;--background-secondary:#f6f6f6;--background-modifier-border:#e3e3e3;--background-modifier-border-hover:#d4d4d4;--background-modifier-hover:rgba(0,0,0,.06);--text-normal:#222;--text-muted:#5c5c5c;--text-faint:#999;--text-accent:#7b6cd9;--text-error:#e93147;--text-success:#08a34a;--text-warning:#ec7500;--color-yellow-rgb:224,172,0;--interactive-accent:#7b6cd9;--interactive-normal:#fff;--radius-s:4px;--radius-m:8px;--font-ui-small:13px;--font-text-size:16px;--font-semibold:600;--font-text:inherit;--shadow-s:0 2px 8px rgba(0,0,0,.12);--layer-popover:30}
+.theme-dark{--background-primary:#1e1e1e;--background-secondary:#262626;--background-modifier-border:#333;--background-modifier-border-hover:#444;--background-modifier-hover:rgba(255,255,255,.07);--text-normal:#dadada;--text-muted:#a3a3a3;--text-faint:#666;--text-accent:#a68af9;--text-error:#fb464c;--text-success:#44cf6e;--interactive-normal:#363636;--interactive-accent:#8a5cf5}
+body{margin:0;font-family:"Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;background:var(--background-primary);color:var(--text-normal);display:flex;min-height:100vh}
+#side{width:330px;border-right:1px solid var(--background-modifier-border);background:var(--background-secondary)}#main{flex:1;min-width:0}
+button{font:inherit;color:var(--text-normal);background:var(--interactive-normal);border:0;border-radius:var(--radius-s);box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.06);padding:4px 12px}
+button.mod-cta{background:var(--interactive-accent);color:#fff}button.mod-warning{background:var(--text-error);color:#fff}
+input,textarea{font:inherit;color:var(--text-normal);background:var(--background-primary);border:1px solid var(--background-modifier-border-hover);border-radius:var(--radius-s);padding:4px 8px}
+.svg-icon-host svg{width:16px;height:16px}
+.modal-container{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}.modal{background:var(--background-primary);border-radius:12px;padding:20px 24px;max-height:80vh;overflow:auto;width:480px}.modal-title{font-size:18px;font-weight:600;margin-bottom:12px}
+</style><link rel="stylesheet" href="../../styles.css"></head><body><div id="side"></div><div id="main"></div><script src="harness.js"></script></body></html>
