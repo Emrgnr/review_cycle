@@ -1,7 +1,7 @@
 import { normalizeConfig, type ReviewConfig } from "../core/config";
 import { toDayKey } from "../core/day";
 import { planDay, type DayPlan } from "../core/queue";
-import { applyVerdict, createNode, isDue, previewOutcome, restartNode, type Outcome, type RuleContext } from "../core/rules";
+import { applyVerdict, createNode, isDue, isOriginalLocked, previewOutcome, restartNode, type Outcome, type RuleContext } from "../core/rules";
 import type { DayKey, ReviewNode, StartTiming, Verdict } from "../core/types";
 import type { ReviewStore } from "../data/ReviewStore";
 
@@ -53,6 +53,12 @@ export class ReviewService {
   preview(id: string, verdict: Verdict): Outcome | null {
     const node = this.getNode(id);
     return node && node.status === "active" ? previewOutcome(node, verdict, this.config) : null;
+  }
+
+  /** 이 노트의 원문이 잠겨 있는지 (시험이 가까운 노드) */
+  isNoteLocked(path: string): boolean {
+    const node = this.store.findByPath(path);
+    return !!node && isOriginalLocked(node, this.today(), this.config);
   }
 
   /** 지금 이 노드 시험을 볼 수 있는지 */

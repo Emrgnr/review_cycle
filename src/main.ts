@@ -1,6 +1,7 @@
 import { Plugin } from "obsidian";
 import { ReviewStore } from "./data/ReviewStore";
 import type { PersistedData } from "./data/schema";
+import { NoteGuard } from "./services/NoteGuard";
 import { NoteSync } from "./services/NoteSync";
 import { MultiNotifier, NoticeNotifier, type Notifier } from "./services/Notifier";
 import { ReviewService } from "./services/ReviewService";
@@ -53,6 +54,7 @@ export default class ReviewCyclePlugin extends Plugin implements ReviewHost {
       const sync = new NoteSync(this.app, this.service);
       await sync.reconcile();
       sync.register(this);
+      new NoteGuard(this.app, this.service, this.nav).register(this);
 
       this.lastDay = this.service.today();
       this.updateStatus();

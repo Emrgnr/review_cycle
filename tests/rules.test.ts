@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DEFAULT_CONFIG, normalizeConfig, type ReviewConfig } from "../src/core/config";
 import { addDays, diffDays, toDayKey } from "../src/core/day";
-import { applyVerdict, createNode, previewOutcome, restartNode, type RuleContext } from "../src/core/rules";
+import { applyVerdict, createNode, isOriginalLocked, previewOutcome, restartNode, type RuleContext } from "../src/core/rules";
 import { planDay, timingOf } from "../src/core/queue";
 import type { ReviewNode, Verdict } from "../src/core/types";
 
@@ -122,4 +122,14 @@ test("설정값 정리: 이상한 값은 기본값/범위로", () => {
   assert.equal(c.dailyLimit, 1);
   assert.equal(c.dayStartHour, 23);
   assert.deepEqual(c.passIntervalsDays, [7]);
+});
+
+test("원문 잠금: 시험까지 2일 이하(밀린 것 포함)면 잠기고, 3일 이상이면 열림", () => {
+  const n = createNode({ id: "1", path: "a.md", title: "a", timing: "delayed" }, ctxOn("2026-12-15")); // 12-18 시험
+  assert.equal(isOriginalLocked(n, "2026-12-15", config), false); // 3일 남음
+  assert.equal(isOriginalLocked(n, "2026-12-16", config), true); // 2일 남음
+  assert.equal(isOriginalLocked(n, "2026-12-18", config), true); // 당일
+  assert.equal(isOriginalLocked(n, "2026-12-20", config), true); // 밀림
+  assert.equal(isOriginalLocked({ ...n, status: "graduated", dueDay: null }, "2026-12-18", config), false);
+  assert.equal(normalizeConfig({}).lockOriginalDays, 2);
 });

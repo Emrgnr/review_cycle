@@ -1,0 +1,6 @@
+- When adding a new rule value, add its field and default in `src/core/config.ts`, then add an input in the settings tab.
+- To add a setting, add the field in `src/core/config.ts`, then add one `number()` or toggle line in `SettingsTab.ts`.
+- Keep `src/main.ts` for wiring only; put rules, storage and screens in their own folders.
+- Put review decision logic in `src/core/rules.ts` or `ReviewService`, never in `ReviewStore`.
+- 작업이나 초안 작성이 완료되면 항상 변경 사항을 확인하고 한국어 커밋 메시지로 git commit 및 git push를 실행할 것.
+- 코드 수정이 완료되면 채팅으로 변경 내역을 요약하여 설명할 것

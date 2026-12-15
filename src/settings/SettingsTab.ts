@@ -39,6 +39,13 @@ export class ReviewSettingTab extends PluginSettingTab {
     this.number("불합격 후 재시험 (일 뒤)", "", "failIntervalDays", 1);
     this.number("검증으로 넘어가는 연속 실패 횟수", "한 단계 안에서 연속으로 이만큼 실패하면 검증으로 가요. 통과하면 0으로 돌아가요.", "failLimit", 1);
 
+    this.number(
+      "원문 잠금 (시험 며칠 전부터)",
+      "시험까지 남은 일수가 이 값 이하이면 원문 노트를 그냥 열 수 없어요. 파일 탐색기에서 우클릭 → '원문 읽기'로만 열려요. 0이면 시험 당일부터.",
+      "lockOriginalDays",
+      0,
+    );
+
     new Setting(el)
       .setName("하루가 바뀌는 시각")
       .setDesc("이 시각 전까지는 전날로 쳐요. 새벽에 공부해도 같은 날로 잡히게.")

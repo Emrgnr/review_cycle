@@ -20,9 +20,15 @@ export function registerEntryPoints(plugin: Plugin, host: ReviewHost): void {
     new Notice(`'${file.basename}' 복습 등록 · ${firstDueText(node?.dueDay ?? null, service.today())}`);
   };
 
-  const addSingle = (menu: Menu, file: TFile) => {
+  const addSingle = (menu: Menu, file: TFile, fromExplorer: boolean) => {
     const node = service.nodes().find((n) => n.path === file.path);
     if (node) {
+      // 시험이 가까워 잠긴 원문은 여기서만 열 수 있다
+      if (fromExplorer && service.isNoteLocked(file.path)) {
+        menu.addItem((i) =>
+          i.setTitle("원문 읽기").setIcon("book-open").setSection("open").onClick(() => void host.nav.openNote(file.path)),
+        );
+      }
       menu.addItem((i) =>
         i.setTitle("복습에서 빼기").setIcon("trash-2").setSection("action").onClick(() => void confirmAndRemove(host, node)),
       );
@@ -38,12 +44,12 @@ export function registerEntryPoints(plugin: Plugin, host: ReviewHost): void {
 
   plugin.registerEvent(
     plugin.app.workspace.on("file-menu", (menu, file) => {
-      if (isNote(file)) addSingle(menu, file);
+      if (isNote(file)) addSingle(menu, file, true);
     }),
   );
   plugin.registerEvent(
     plugin.app.workspace.on("editor-menu", (menu, _editor, info) => {
-      if (isNote(info.file)) addSingle(menu, info.file);
+      if (isNote(info.file)) addSingle(menu, info.file, false);
     }),
   );
 

@@ -22,6 +22,11 @@ export interface ReviewConfig {
   dayStartHour: number;
   /** 옵시디언을 켤 때와 날짜가 바뀔 때 오늘 시험 수를 알려줄지 */
   notifyOnStart: boolean;
+  /**
+   * 시험까지 남은 일수가 이 값 이하이면 원문 노트를 잠근다 (밀린 시험·당일 포함).
+   * 잠긴 노트는 파일 탐색기 등에서 그냥 열 수 없고, 우클릭 → "원문 읽기"로만 연다.
+   */
+  lockOriginalDays: number;
 }
 
 export const DEFAULT_CONFIG: ReviewConfig = {
@@ -32,6 +37,7 @@ export const DEFAULT_CONFIG: ReviewConfig = {
   failLimit: 3,
   dayStartHour: 6,
   notifyOnStart: true,
+  lockOriginalDays: 2,
 };
 
 /** 졸업에 필요한 통과 횟수 */
@@ -57,5 +63,6 @@ export function normalizeConfig(raw: Partial<ReviewConfig> | undefined): ReviewC
     failLimit: int(c.failLimit, 1, 99, DEFAULT_CONFIG.failLimit),
     dayStartHour: int(c.dayStartHour, 0, 23, DEFAULT_CONFIG.dayStartHour),
     notifyOnStart: typeof c.notifyOnStart === "boolean" ? c.notifyOnStart : DEFAULT_CONFIG.notifyOnStart,
+    lockOriginalDays: int(c.lockOriginalDays, 0, 3650, DEFAULT_CONFIG.lockOriginalDays),
   };
 }

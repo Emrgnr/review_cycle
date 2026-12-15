@@ -134,8 +134,15 @@ export class ExamView extends ItemView {
   private renderWrite(page: HTMLElement): void {
     const ta = page.createEl("textarea", {
       cls: "rv-answer",
-      attr: { placeholder: "제목만 보고 아는 대로 설명해 보세요", "aria-label": "설명" },
+      attr: {
+        placeholder: "제목만 보고 아는 대로 설명해 보세요",
+        "aria-label": "설명",
+        spellcheck: "false",
+        autocorrect: "off",
+        autocapitalize: "off",
+      },
     });
+    ta.spellcheck = false;
     ta.value = this.answer;
     const err = page.createDiv({ cls: "rv-error" });
     const foot = page.createDiv({ cls: "rv-exam-foot" });

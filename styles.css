@@ -146,12 +146,20 @@
 }
 .rv-rule-form {
   display: flex;
+  align-items: flex-start;
   gap: 6px;
   margin-top: 8px;
 }
-.rv-rule-form input {
+.rv-rule-form textarea {
   flex: 1;
   min-width: 0;
+  resize: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-family: inherit;
 }
 
 /* 섹션(폴더) */

@@ -1,5 +1,5 @@
 import { passesToGraduate, type ReviewConfig } from "./config";
-import { addDays } from "./day";
+import { addDays, diffDays } from "./day";
 import type { Attempt, DayKey, ReviewNode, StartTiming, Verdict } from "./types";
 
 /**
@@ -65,6 +65,15 @@ export function previewOutcome(node: ReviewNode, verdict: Verdict, config: Revie
 /** 시험을 볼 수 있는 상태인지 (하루 한도는 queue.ts에서 따로 본다) */
 export function isDue(node: ReviewNode, today: DayKey): boolean {
   return node.status === "active" && node.dueDay !== null && node.dueDay <= today;
+}
+
+/**
+ * 원문 노트를 잠글지. 시험까지 lockOriginalDays 일 이하로 남았으면(지난 것 포함) 잠근다.
+ * 제목만 보고 떠올리는 연습이 되도록, 시험 직전에 원문을 미리 보지 못하게 하려는 것.
+ */
+export function isOriginalLocked(node: ReviewNode, today: DayKey, config: ReviewConfig): boolean {
+  if (node.status !== "active" || node.dueDay === null) return false;
+  return diffDays(today, node.dueDay) <= config.lockOriginalDays;
 }
 
 export function applyVerdict(

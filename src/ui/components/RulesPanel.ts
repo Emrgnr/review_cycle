@@ -44,7 +44,22 @@ export class RulesPanel {
     this.editing = target;
     const current = target === "new" ? "" : (this.service.rules.find((r) => r.id === target)?.text ?? "");
     const form = box.createDiv({ cls: "rv-rule-form" });
-    const input = form.createEl("input", { type: "text", value: current, attr: { placeholder: "예: 예시 코드까지 떠올라야 통과" } });
+    // 긴 규칙도 적는 칸 안에서 줄바꿈돼 보이도록 textarea (Enter는 저장, 줄을 직접 나누지는 않음)
+    const input = form.createEl("textarea", {
+      attr: {
+        placeholder: "예: 예시 코드까지 떠올라야 통과",
+        rows: "1",
+        spellcheck: "false",
+        autocorrect: "off",
+        autocapitalize: "off",
+      },
+    });
+    input.value = current;
+    input.spellcheck = false;
+    const grow = () => {
+      input.style.height = "auto";
+      input.style.height = `${input.scrollHeight + 2}px`;
+    };
     const save = form.createEl("button", { text: "저장", cls: "rv-btn rv-btn-small mod-cta" });
     const cancel = form.createEl("button", { text: "취소", cls: "rv-btn rv-btn-small" });
     const err = box.createDiv({ cls: "rv-error" });
@@ -55,7 +70,7 @@ export class RulesPanel {
       err.remove();
     };
     const commit = async () => {
-      const text = input.value.trim();
+      const text = input.value.replace(/\s*\n\s*/g, " ").trim();
       if (!text) {
         err.setText("규칙 내용을 적어주세요.");
         return;
@@ -66,11 +81,21 @@ export class RulesPanel {
     };
     save.onclick = () => void commit();
     cancel.onclick = done;
-    input.oninput = () => err.setText("");
+    input.oninput = () => {
+      err.setText("");
+      grow();
+    };
     input.onkeydown = (e) => {
-      if (e.key === "Enter" && !e.isComposing) void commit();
+      if (e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        void commit();
+      }
       if (e.key === "Escape") done();
     };
-    input.focus();
+    window.requestAnimationFrame(() => {
+      grow();
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    });
   }
 }
